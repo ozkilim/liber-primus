@@ -1,0 +1,27 @@
+{
+  "id": 2,
+  "title": "Where does the doublet deficit come from? Difference statistics of neighbouring runes",
+  "verdict": "dead",
+  "summary": "Ciphertext-only statistics of consecutive rune differences on the 8 unsolved segments, against 1000 shuffles per segment with boundary structure kept fixed. Pooled: 86 doublets (same rune at lag 1) where 446.1 are expected, doublet ratio 0.193 (control 1%-99%: 0.888-1.110, p<0.001). The deficit sits exactly at difference d=0: z_0 = -17.4, while the other 28 differences are flat (max |z| 3.08, controls 99% 3.51; p=0.06, not beyond). Lags 2..30 are flat (max |z| 2.92 vs controls 2.30, p=0.09). Doublet ratio by boundary: word-internal 0.181, across word breaks 0.234, across line breaks 0.216, across page breaks 0 of few pairs; by third of the page 0.174 / 0.208 / 0.198. All these are the same d=0 deficit, with no position trend. The only contrast beyond 1/1000 controls is the deficit itself; R(none)/R(word) = 0.77 vs control mean 1.02 is p=0.006, not beyond. Per segment the ratio runs from 0.15 to 0.31 and every segment is below its own shuffles. Family simulations (planted on lp.known.solve(4), 778 runes, 20 random-key trials each): uniform streams, nonzero-only streams, periodic Vigenere, autokey on plaintext and on ciphertext, progressive key, and the totient stream do not reproduce the signature (deficit plus flat other differences) in more than 5% of trials. Progressive keys can produce a deficit for particular steps a, but then the differences are bent (max |z| 6.8), which the real text is not. Only a mechanism that rejects a repeat (accept a repeat with probability 0 or 0.2) reproduces the real signature. That shows which families cannot explain the deficit. It does not decrypt anything and no statistic beyond the known deficit was found.",
+  "family": "Ciphertext-only difference statistics (lag-1 difference histogram mod 29, lags 2..30, boundary and page-position splits) and planted simulation of simple running-key families",
+  "segments": [
+    8,
+    9,
+    10,
+    12,
+    13,
+    14,
+    15,
+    16
+  ],
+  "scope": "Statistics: lag-1 difference histogram of (c[n+1]-c[n]) mod 29 over all usable pairs (pairs across clear text dropped); same-rune counts at lags 2..30; doublet ratio split by boundary class (word '-.$', line '/&', page '%', none) and by third of each page. Controls: 1000 shuffles per segment keeping boundary structure. Families (planted, 20 trials each, one seeded RNG): stream uniform 0..28; stream nonzero 1..28; periodic Vigenere with a random 20-rune key; autokey on plaintext and on ciphertext (5 random primer runes); progressive key (a*n+b) with a random a in 1..28 and random b (20 draws, NOT all 28 a and 29 b); totient stream phi(prime) from a random offset 0..2000 (20 draws, not all offsets); no-immediate-repeat exact and accept-repeat 0.2. Clear F: not handled and not needed, because these statistics are on raw ciphertext and no decryption is attempted; an F that is clear counts as an ordinary F. No key search and no decryption were run. Not covered: other mechanisms, non-additive ciphers, the full key space of the progressive and totient families, and the true reading of any segment.",
+  "planted": {
+    "recovered": true,
+    "detail": "Planted on lp.known.solve(4) (778 runes) encrypted with each of 9 families under random keys, 20 trials each. Detector: doublet ratio at or below the 1% quantile of 300 shuffles AND flat differences d != 0. The two no-repeat families (exact and accept-0.2) gave the signature in 100% of trials; the seven other families in 0-5% (progressive 0%). Run 'PYTHONPATH=. python attempts/2_attack.py' prints the table; planted test PASS. This recovers the deficit signature, not the plaintext, because no decryption is part of this idea."
+  },
+  "follow_ups": [
+    "Scan the progressive key over all 28 steps a and all 29 offsets b, and the totient stream over offsets 0..2000, and check each for the deficit-plus-flat signature.",
+    "Test accept-repeat mechanisms on the real text: if the deficit is a repeat-rejection rule, the rejected pairs show the next rune's distribution; check the rejected-rune prediction against the solved pages.",
+    "Recheck R(none)/R(word) = 0.77 (p=0.006) with more controls and a segment-level model; it is the only contrast near the threshold."
+  ]
+}
