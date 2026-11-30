@@ -1,0 +1,19 @@
+{
+  "id": 1,
+  "title": "Baseline: known methods and known keys on every unsolved segment",
+  "verdict": "dead",
+  "summary": "Searched every unsolved segment (8, 9, 10, 12, 13, 14, 15, 16) with three families: (a) affine maps p = a*c + b, which cover atbash and all 29 shifts before and after (58 maps); (b) Vigenere with each of the 208 distinct 4+ rune words of the solved plaintexts as key, add and subtract, combined with the affine maps; (c) the phi(prime) stream (key = prime_{o+n} - 1) from start offsets 0..2000, add and subtract, combined with the affine maps. Candidates were shortlisted on the first 150 runes with a copy of lp_score's quadgram model (checked equal to lp_score.bits to 4 decimals) and the 12 best per family were rescored with lp_score.bits. Real text: best bits per segment were -0.94 to -1.17 for every family, word_hits 0.000 to 0.015. Best over all segments and families: -0.957 (segment 8, Vigenere). Same search on two random shuffles per segment: best -0.951, word_hits up to 0.027. Real and shuffled are indistinguishable. Nothing reads as English. The planted tests pass: a solved plaintext (lp.known.solve(4), 778 runes) encrypted with the Vigenere key from the solved words and with the stream from offset 1337 came back exactly at 2.130 bits. The family cannot explain the doublet deficit: the planted ciphertexts have 24 and 22 doublets against 26.8 expected, while the real segments have 4 to 21 against 25 to 114 expected. An additive key that is not itself biased gives chance doublets.",
+  "family": "additive polyalphabetic ciphers over Z29 (affine pre/post maps, Vigenere with solved-text words as keys, phi(prime) running key)",
+  "segments": [8, 9, 10, 12, 13, 14, 15, 16],
+  "scope": "Covered: affine maps a*c+b (a=+-1, b in 0..28); Vigenere keys = the 208 distinct words of length 4+ from the solved segments 1-7, 17, 18 (forward reading only, as split by lp.segment.words), with p = a*c + e*K + b, e=+-1; phi(prime_n) stream from offsets 0..2000 with p = a*c + e*K + b, e=+-1. Each segment was searched on the whole ciphertext. Not covered: (1) clear F. The search assumes no ciphertext F is an unencrypted plaintext F. Any stream reading with clear F positions is outside this card. This gap is real, because the solved stream page (segment 17) has one clear F and the Vigenere page (6) has two. (2) Reversed key words, autokey, running keys from outside texts, Fibonacci or other integer streams, and key streams with offsets above 2000. (3) Any key that is not a solved-text word or a phi stream. (4) Keys longer than the text, which are excluded on purpose. Shortlist rescoring on 150 runes can miss a true reading whose first 150 runes score poorly; the planted tests found their keys with the same shortlist.",
+  "planted": {
+    "recovered": true,
+    "detail": "(a) Vigenere: plaintext lp.known.solve(4) (778 runes), encrypted as c = p + K with K a random word from the 208 solved-text words (REPLIED, seeded RNG 20260); the same search returned the plaintext exactly, at 2.130 bits. (b) Stream: same plaintext, c = p + phi(prime_{1337+n}); the same search returned it exactly at offset 1337, at 2.130 bits. Both planted runs used the same code path as the real segments."
+  },
+  "follow_ups": [
+    "Stream and Vigenere with clear-F positions (the 2 F-skips of segment 6, the 1 of segment 17) as a branch-and-bound on F runes, with the stream from offsets 0..2000.",
+    "Reversed solved-text words as keys, and keys built from the solved titles (A WARNING, WELCOME, SOME WISDOM, ...).",
+    "A mechanism that gives the doublet deficit (about one fifth of the expected doublets) while keeping flat frequencies: for example a key whose difference sequence avoids the plaintext differences that give equal runes. Test on a planted ciphertext first; the additive family above cannot produce the deficit.",
+    "Autokey with short primers from the solved plaintext, planted with the same harness."
+  ]
+}
