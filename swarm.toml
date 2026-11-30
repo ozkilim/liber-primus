@@ -1,0 +1,33 @@
+# The handshake between the Liber Primus and the swarmlab harness (https://github.com/ozkilim/swarmlab).
+# Research mode: each idea ends in a verdict; judge.py decides whether a claimed reading is real.
+# Run from this directory:  swarm up --setup critic --workers 3 --agent sonnet --slots 2
+[problem]
+name = "liber-primus"
+description = "Read the unsolved pages of Cicada 3301's Liber Primus (8 rune segments, 12,947 runes), or find the page whose hash the book prints."
+
+[prompts]
+worker = "swarm/worker.md"
+ideator = "swarm/ideator.md"
+
+[ideas]
+seed = "swarm/seed_ideas.json"
+id_globs = ["attempts/[0-9]*_*"]
+
+[result]
+card = "results/{id}.json"
+required = ["id", "title", "verdict", "summary"]
+verdicts = ["solved", "hash", "lead", "dead", "inconclusive", "untestable", "duplicate"]
+alert = ["solved", "hash"]
+no_code = ["untestable", "duplicate"]
+needs = ["attempts/{id}_*.py"]
+allowed = ["attempts/{id}_*.py", "attempts/{id}_preimage.bin", "results/{id}.json", "results/{id}.md"]
+
+[commands]
+check = "{python} judge.py {card}"
+test = "{python} judge.py {card}"
+record = "{python} record.py {id}"
+selftest = "{python} judge.py --selftest"
+
+[git]
+name = "Oz Kilim"
+email = "ozkilim@hotmail.co.uk"
